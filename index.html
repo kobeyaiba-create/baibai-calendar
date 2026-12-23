@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>拜拜萬年曆</title>
+<meta name="claude:search" content="拜拜萬年曆：台灣農民曆風格的萬年曆，倒數還有幾天要拜拜。首頁是掛在廟簷下的日曆紙，下面有接下來的倒數清單、1900 到 2100 年的農曆月曆、每日宜忌，還可以自己新增忌日、生日、繳費等提醒並設定提前幾天通知。也可稱為農民曆、黃曆、祭拜行事曆。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="倒數還有幾天要拜拜的農民曆萬年曆：初一十五、神明生日、年節祭祖，還能自己加忌日和生日提醒。">
+<meta property="og:title" content="拜拜萬年曆"><meta property="og:description" content="倒數還有幾天要拜拜，可以加到手機行事曆提醒。"><meta property="og:image" content="https://kobeyaiba-create.github.io/baibai-calendar/icon-512.png">
+<meta name="theme-color" content="#8d0c13"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="拜拜萬年曆">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b5161c,#3a070b);--deep:light-dark(#8d0c13,#26040a);--on:#fff4dc;--gold:light-dark(#ffcf4a,#e9b43c);
+--paper:light-dark(#fffefa,#241315);--ink:light-dark(#241312,#f7e9dc);--soft:light-dark(#70524c,#c5a99d);--line:light-dark(#ecdcd2,#47292b);--red:light-dark(#c1121a,#ff7a70);--fill:light-dark(#c1121a,#b91d25);--green:light-dark(#0b6b46,#63c598);--wash:light-dark(#fff0dc,#38191b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,.num,.sf{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900}
+h2{font-size:32px;line-height:1.1;margin:0}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button,select,input{min-height:44px}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding:0 16px}
+.paper{background:var(--paper);color:var(--ink);border-radius:6px}
+.btn{border:0;border-radius:6px;background:var(--gold);color:#3d0a06;font-weight:700;padding:8px 18px}
+.gh{border:1.5px solid var(--line);background:none;border-radius:6px;padding:6px 14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{position:relative;background:linear-gradient(var(--deep),var(--bg) 70%);overflow:hidden;padding-bottom:36px}
+.roof{display:block;width:max(100%,620px);margin-left:50%;transform:translateX(-50%);height:auto}
+.hero .in{position:relative;max-width:620px;margin:-14px auto 0;padding:0 16px;display:flex;justify-content:center}
+.lan{position:absolute;top:-8px;width:74px;transform-origin:50% 0;animation:sw 5s ease-in-out infinite alternate}
+.lan.l{left:max(-14px,calc(50% - 262px))}.lan.r{right:max(-14px,calc(50% - 262px));animation-delay:-2.5s}
+@keyframes sw{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.sheet{width:min(264px,68vw);text-align:center;box-shadow:0 5px 0 #0002,0 10px 0 -3px var(--paper),0 14px 0 -3px #0003,0 26px 30px #0005;position:relative;border-radius:4px;padding:0 14px 16px;z-index:1}
+.sheet .top{margin:0 -14px;background:var(--green);color:light-dark(#fff,#08261a);border-radius:4px 4px 0 0;padding:7px 8px;font-weight:700;font-size:15px}
+.sheet .lab{margin-top:12px;color:var(--soft);font-weight:500}
+.sheet .big{color:var(--red);line-height:1;display:flex;align-items:baseline;justify-content:center;gap:6px;margin:2px 0 8px}
+.sheet .num{font-size:128px;letter-spacing:-.03em}.sheet .big.t .num{font-size:78px;letter-spacing:0;padding:18px 0 14px}.sheet .big small{font-size:26px;font-weight:700}
+.sheet h1{font-size:25px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+.sheet .dt{font-size:15px;color:var(--soft)}
+.sheet .tip{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;font-size:15px;text-align:left}
+.nxt{margin:36px auto 0;max-width:620px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.nxt div{background:var(--deep);border-radius:6px;padding:10px 6px;font-size:15px;line-height:1.3}.nxt b{display:block;color:var(--gold);font-size:20px;margin-bottom:2px}
+p.now{text-align:center;text-wrap:balance;margin-top:16px;font-weight:500}
+</style>
+<header class="hero">
+<svg class="roof" viewBox="0 0 620 118" aria-hidden="true">
+<circle cx="310" cy="30" r="13" fill="#ff8a3c"/><path d="M310 4c9 12-7 14 0 26-11-6-10-17 0-26z" fill="#ffcf4a"/>
+<path d="M8 22C60 58 170 48 310 48S560 58 612 22C596 66 566 74 540 76H80C54 74 24 66 8 22z" fill="#0f7a50"/>
+<path d="M8 22C60 58 170 48 310 48S560 58 612 22C570 50 470 41 310 41S50 50 8 22z" fill="#ffcf4a"/>
+<path d="M60 58C140 54 230 54 310 54s170 0 250 4l-4 18H64z" fill="#e2701f"/>
+<g stroke="#a9430f" stroke-width="4" id="tiles"></g>
+<path d="M52 76H568L560 90H60z" fill="#0b5638"/><path d="M60 90H560V96H60z" fill="#ffcf4a"/>
+<path d="M76 96H544V112H76z" fill="#17457a"/><path d="M76 112H544V118H76z" fill="#5d070c"/>
+<g fill="#ffcf4a" id="stud"></g></svg>
+<div class="in">
+<svg class="lan l" viewBox="0 0 74 150" aria-hidden="true"><use href="#lan"/><text x="37" y="80" text-anchor="middle" font-size="30" font-weight="900" fill="#7c0b10" font-family="Noto Serif TC,serif">平</text></svg>
+<div class="paper sheet" id="sheet"></div>
+<svg class="lan r" viewBox="0 0 74 150" aria-hidden="true"><use href="#lan"/><text x="37" y="80" text-anchor="middle" font-size="30" font-weight="900" fill="#7c0b10" font-family="Noto Serif TC,serif">安</text></svg>
+</div>
+<div class="w"><div class="nxt" id="nxt"></div></div>
+<p class="now w" id="now"></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="lan"><path d="M37 0V26" stroke="#3b0508" stroke-width="3"/><rect x="24" y="24" width="26" height="9" rx="2" fill="#ffcf4a"/><ellipse cx="37" cy="69" rx="33" ry="37" fill="#ff9d3f"/><path d="M37 32C68 32 70 60 70 69S68 106 37 106C52 96 56 82 56 69S52 42 37 32z" fill="#e4641f"/><path d="M37 32C20 44 18 58 18 69s2 25 19 37" fill="none" stroke="#ffcf4a" stroke-width="2"/><rect x="24" y="104" width="26" height="8" rx="2" fill="#ffcf4a"/><path d="M29 112v26M37 112v34M45 112v26" stroke="#ffcf4a" stroke-width="3"/></g></defs></svg>
+</header>
+
+<style>
+.sec{padding-top:30px;padding-bottom:8px}.hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+#q{background:var(--deep);border:0;border-radius:6px;padding:8px 14px;color:var(--on);width:100%}#q::placeholder{color:#ffe3c5cc}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);border-bottom:1px solid var(--line)}
+#list .row:last-child{border:0}
+.cd{display:grid;place-content:center;text-align:center;padding:12px 6px;color:var(--soft);font-size:14px;line-height:1.2}
+.cd b{font-size:36px;line-height:1;color:var(--ink);display:block}
+.near .cd{background:var(--wash);color:var(--red)}.near .cd b{color:var(--red)}
+.hot .cd{background:var(--fill);color:#fff}.hot .cd b{color:#fff}
+#list .row:first-child .cd{border-radius:6px 0 0 0}
+.bd{padding:12px 14px}.bd .dt{color:var(--soft);font-size:14px}
+.it{display:flex;gap:9px;align-items:flex-start;margin-top:3px}.it>div{flex:1}.it b{font-weight:700;font-size:17px}.it p{font-size:15px;color:var(--soft)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:8px;background:var(--c)}
+.fest,.god{--c:var(--red)}.moon,.ya{--c:#e39a12}.mine{--c:#2f7fd1}.day,.jq{--c:var(--green)}
+.more{display:block;margin:16px auto 0}
+</style>
+<section class="sec w"><div class="hd"><h2>接下來要拜的</h2><button class="btn" data-add id="add1">新增提醒</button></div>
+<input id="q" type="search" placeholder="找媽祖、中元、清明…" aria-label="搜尋接下來一年的日子" autocomplete="off">
+<div class="paper" id="list" style="margin-top:12px"></div><button class="btn more" id="more">再看後面一個月</button></section>
+
+<style>
+.cal{display:grid;gap:16px}@media(min-width:860px){.cal{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}}
+.nav{display:flex;gap:6px;align-items:center}.nav select{background:var(--deep);border:0;border-radius:6px;padding:8px 10px;color:var(--on)}
+.nav button{background:var(--deep);border:0;border-radius:6px;min-width:44px;color:var(--on)}
+.grid{padding:10px 6px 8px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.grid i{font-style:normal;text-align:center;font-weight:700;font-size:15px;padding:4px 0 8px;color:var(--soft)}
+.grid button{border:0;background:none;border-radius:6px;padding:4px 0 5px;min-height:64px;display:flex;flex-direction:column;align-items:center;line-height:1.2;overflow:hidden}
+.grid .num{font-size:22px}.grid span{font-size:13px;color:var(--soft);white-space:nowrap}
+.grid .sat{color:var(--green)}.grid .sun{color:var(--red)}
+.grid button.ev{background:var(--wash)}.grid button.ev span{color:var(--red);font-weight:700}
+.grid button.now{background:var(--fill);color:#fff}.grid button.now *{color:#fff!important}
+.grid button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--gold)}
+.grid em{display:flex;gap:3px;height:6px;margin-top:4px}.grid em u{width:6px;height:6px;border-radius:50%;background:var(--c)}.grid .now em u{background:#fff}
+#det{padding:18px}#det .t{display:flex;gap:14px;align-items:center}#det .t .num{font-size:64px;line-height:1;color:var(--red)}
+#det h3{margin:0;font-size:20px}#det .yj{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px 12px;margin:14px 0;font-size:15px}
+.gcal{display:grid;place-items:center;min-height:44px;margin-top:10px;border:1.5px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:700}.yj b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#0b6b46}.yj b.j{background:var(--fill)}
+</style>
+<section class="sec w"><div class="hd"><h2>萬年曆</h2><div class="nav"><button id="pv" aria-label="上個月">‹</button><select id="sy" aria-label="年"></select><select id="sm" aria-label="月"></select><button id="nx" aria-label="下個月">›</button><button id="td" style="padding:0 12px">今天</button></div></div>
+<div class="cal"><div class="paper grid" id="grid"></div><div class="paper" id="det"></div></div></section>
+
+<style>
+.two{display:grid;gap:26px 16px;padding-bottom:48px}@media(min-width:860px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pad{padding:16px}.pad h3{margin:0 0 8px;font-size:17px}.pad h3:not(:first-child){margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1.5px solid var(--line);background:none;border-radius:6px;padding:6px 14px}
+.chips button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:700}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--line);cursor:pointer}
+.sw input{appearance:none;width:50px;height:30px;min-height:0;border-radius:15px;background:var(--soft);position:relative;flex:none;margin:0;cursor:pointer}
+.sw input::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}
+.sw input:checked{background:#0b8a58}.sw input:checked::after{left:23px}
+.msg{background:var(--wash);border-radius:6px;padding:12px 14px}.msg p+p{margin-top:6px}
+.my{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.my>div{flex:1}.my p{font-size:15px;color:var(--soft)}
+.emp{color:var(--soft)}
+footer{background:var(--deep);padding:20px 0 90px;font-size:15px}
+dialog{border:0;border-radius:8px;background:var(--paper);color:var(--ink);width:min(460px,calc(100vw - 24px));padding:20px;max-height:88vh;overflow:auto}
+dialog::backdrop{background:#1a0204b8}dialog h2{font-size:26px;margin-bottom:14px}
+dialog label,.fl{display:block;font-weight:700;margin:14px 0 6px}
+dialog input,dialog select{width:100%;border:1.5px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--paper)}
+#fields{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}#fields>*{flex:1 1 90px}#fields label{font-weight:400;font-size:15px;margin:8px 0 0}
+.act{display:flex;gap:10px;margin-top:20px}.act .btn{flex:1}.pv{background:var(--wash);border-radius:6px;padding:10px 12px;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d0a0a;color:#fff;border-radius:6px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9;width:max-content;max-width:calc(100vw - 24px)}
+#toast button{background:none;border:0;color:#ffcf4a;font-weight:700;padding:0 12px}
+</style>
+<section class="sec w two">
+<div><div class="hd"><h2>我的提醒</h2><button class="btn" data-add id="add2">新增提醒</button></div><div class="paper pad" id="mine"></div></div>
+<div><div class="hd"><h2>提醒設定</h2></div><div class="paper pad">
+<h3>把倒數提醒加到手機</h3><p>會把接下來一年的「剩 3 天、剩 1 天」做成行事曆檔，加進去後，每天早上 8 點由手機行事曆提醒。</p>
+<button class="btn" id="ics" style="width:100%;margin-top:10px">下載行事曆提醒檔</button>
+<p class="emp" style="font-size:15px;margin-top:8px">iPhone 下載後點開，按「加入全部」。安卓手機如果打不開這個檔，用電腦到 Google 日曆的「設定、匯入」加入，或在月曆點日期，按「加到 Google 日曆」一個一個加。改了下面的設定或自己的提醒，要重新下載。</p>
+<h3>提前幾天提醒我</h3><div class="chips" id="leads"></div>
+<h3>哪些要提醒</h3><div id="cats"></div>
+<h3>今天的提醒內容</h3><div class="msg" id="msg"></div>
+<div id="offs"></div></div></div>
+</section>
+<footer><div class="w"><p>神明聖誕依台灣民間常見的農曆日期整理，各宮廟可能差一兩天，以你家拜的廟為準。遇到農曆小月沒有三十，會改在廿九提醒。</p><p style="margin-top:8px">你加的提醒只存在這支手機（或電腦）的瀏覽器，別人看不到；換手機或清除瀏覽資料就會不見。</p></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><form id="form"><h2 id="dt">新增提醒</h2>
+<label for="f-name" style="margin-top:0">名稱</label><input id="f-name" maxlength="40" required placeholder="例如：阿公忌日、繳房貸">
+<label for="f-k">什麼時候</label><select id="f-k"><option value="ly">每年農曆某一天</option><option value="lm">每月農曆某一天</option><option value="sy">每年國曆某一天</option><option value="sm">每月國曆某一天</option><option value="once">只有一次</option><option value="wk">每週</option><option value="ev">每隔幾天</option><option value="jq">某個節氣</option></select>
+<div id="fields"></div><div class="pv" id="f-pv" aria-live="polite"></div>
+<div class="fl">提前幾天提醒</div><div class="chips" id="f-leads"></div>
+<label for="f-tip">備註、要準備的東西（可不填）</label><input id="f-tip" maxlength="120">
+<div class="act"><button type="button" class="gh" id="f-x">取消</button><button class="btn" id="f-ok">儲存</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="core.js"></script>
+<script>
+{const K='baibai.v1',subs=[];let st={};const load=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'{}');st=v&&typeof v==='object'?v:{}}catch(e){}};load();
+const save=n=>{localStorage.setItem(K,JSON.stringify(n));st=n;subs.forEach(f=>f())};
+const snap=p=>({exists:p in st,id:p.split('/').pop(),data:()=>st[p]});
+const db={doc:p=>({onSnapshot(f){const g=()=>f(snap(p));subs.push(g);g()},async set(v){load();save({...st,[p]:v})},async delete(){load();const n={...st};delete n[p];save(n)}}),
+collection:c=>({onSnapshot(f){const g=()=>f({docs:Object.keys(st).filter(k=>k.startsWith(c+'/')).map(snap)});subs.push(g);g()}})};
+addEventListener('storage',e=>{if(e.key===K){load();subs.forEach(f=>f())}});
+self.claude={use:async n=>{if(n!=='db')return null;try{localStorage.setItem(K+'.t','1');localStorage.removeItem(K+'.t');return db}catch(e){return null}}}}
+</script>
+<script>
+{
+const B=self.BaiBai,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let T=B.today(),set={},mine=[],db=null,ready=false,span=45,sel=T,ym=[B.ymd(T).y,B.ymd(T).m],draft=null,timer;
+const LEADS=[0,1,2,3,5,7,14],lt=k=>k?`${k} 天前`:'當天';
+const wd=i=>'週'+B.W[i.w],dt=i=>`國曆 ${i.m}/${i.d}（${wd(i).slice(1)}）・農曆${i.lunar}`;
+{let a='',b='';for(let x=84;x<548;x+=22)a+=`<path d="M${x} 57V76"/>`;for(let x=100;x<540;x+=42)b+=`<circle cx="${x}" cy="104" r="4"/>`;$('tiles').innerHTML=a;$('stud').innerHTML=b}
+
+function sheet(){
+  // 今天有大日子就顯示今天；只有例行拜拜時也照樣顯示
+  let n=T,L=[];for(;n<T+400;n++){L=B.on(n,set,mine).filter(e=>e.cat!=='jq');if(L.length)break}
+  const k=n-T,i=B.info(n);
+  if(!L.length){$('sheet').innerHTML='<div class="top">拜拜倒數</div><p class="lab">所有類別都關掉了，到下面的提醒設定打開。</p>';return}
+  const main=L[0],rest=L.slice(1);
+  $('sheet').innerHTML=`<div class="top">${i.y-1911>0?'民國 '+(i.y-1911)+' 年':i.y+' 年'}　${i.ygz}年</div><p class="lab">${k?'距離下次還剩':'就是'}</p>
+<div class="big ${k?'':'t'}"><span class="num">${k||'今天'}</span>${k?'<small class="sf">天</small>':''}</div>
+<h1>${esc(main.name)}</h1><p class="dt">國曆 ${i.m} 月 ${i.d} 日 ${wd(i)}<br>農曆${i.lunar}</p>
+${rest.length?`<p class="dt">同一天：${esc(rest.map(e=>e.name).join('、'))}</p>`:''}${main.tip?`<p class="tip">${esc(main.tip)}</p>`:''}`;
+  const up=[];for(let x=n+1;x<T+400&&up.length<3;x++){const l=B.on(x,set,mine).filter(e=>e.cat!=='jq');if(l.length)up.push([x-T,l[0]])}
+  $('nxt').innerHTML=up.map(([k,e])=>`<div><b class="sf">剩 ${k} 天</b>${esc(e.name)}</div>`).join('');
+  const t=B.info(T);$('now').textContent=`今天是 ${t.y} 年 ${t.m} 月 ${t.d} 日 ${wd(t)}，農曆${t.lunar}`;
+}
+function items(L,btn){return L.map(e=>`<div class="it ${e.cat}"><span class="dot"></span><div><b>${esc(e.name)}</b>${e.tip?`<p>${esc(e.tip)}</p>`:''}${btn?`<button class="gh" style="display:block;margin:6px 0 4px" data-${e.cat==='mine'?'edit':'off'}="${esc(e.id)}">${e.cat==='mine'?'修改':B.conf(set).off.includes(e.id)?'恢復提醒':'這個不用提醒'}</button>`:''}</div></div>`).join('')}
+function list(){
+  const q=$('q').value.trim(),end=T+(q?400:span);let h='';
+  for(let n=T;n<=end;n++){
+    const L=B.on(n,set,mine).filter(e=>!q||(e.name+e.s+(e.tip||'')).includes(q));if(!L.length)continue;
+    const k=n-T,i=B.info(n);
+    h+=`<div class="row ${k<=1?'hot':k<=3?'near':''}"><div class="cd">${k?`剩<b class="num">${k}</b>天`:'<b class="num" style="font-size:28px">今天</b>'}</div><div class="bd"><p class="dt">${dt(i)}</p>${items(L)}</div></div>`;
+  }
+  $('list').innerHTML=h||`<p class="pad emp">${q?'接下來一年找不到「'+esc(q)+'」，可以按「新增提醒」自己加。':'沒有要提醒的日子，到下面的提醒設定打開類別。'}</p>`;
+  $('more').hidden=!!q||span>=400;
+}
+function cal(){
+  const[y,m]=ym,a=B.dn(y,m,1),f=B.info(a);$('sy').value=y;$('sm').value=m;
+  let h=[...B.W].map((w,i)=>`<i class="${i===0?'sun':i===6?'sat':''}">${w}</i>`).join('')+'<b></b>'.repeat(f.w);
+  for(let n=a;n<a+f.slen;n++){
+    const i=B.info(n),L=B.on(n,set,mine),big=L.find(e=>/fest|god|mine|day/.test(e.cat));
+    const s=big?(big.s||big.name).slice(0,3):i.jq||(i.ld===1?i.lmText:i.ldText);
+    const cs=[...new Set(L.map(e=>e.cat))].slice(0,4);
+    h+=`<button data-n="${n}" class="${big?'ev ':''}${n===T?'now':''}" aria-pressed="${n===sel}" aria-label="${i.m} 月 ${i.d} 日，農曆${i.lunar}${L.length?'，'+esc(L.map(e=>e.name).join('、')):''}"><b class="num ${i.w===0?'sun':i.w===6?'sat':''}">${i.d}</b><span>${esc(s)}</span><em>${cs.map(c=>`<u class="${c}"></u>`).join('')}</em></button>`;
+  }
+  $('grid').innerHTML=h;det();
+}
+/* 宜忌來自 lunar-javascript（簡體），轉成正體；載不到就不顯示 */
+const S2T={};'进進动動门門仓倉补補开開种種马馬扫掃桥橋订訂纳納车車会會亲親机機盖蓋丧喪坟墳竖豎殓殮启啟钻鑽财財渔漁饰飾墙牆涂塗馀餘无無养養厕廁坏壞诸諸发髮庙廟产產针針绘繪谢謝货貨词詞讼訟猎獵斋齋学學砖磚碓碓帐帳问問挂掛结結网網雇僱佣傭经經络絡医醫寿壽筑築断斷蚁蟻习習艺藝归歸岫岫宁寧东東龙龍鸡雞猪豬龟龜宫宮华華盘盤坛壇丝絲药藥纸紙义義'.replace(/(.)(.)/gu,(_,a,b)=>S2T[a]=b);
+const tw=s=>s.replace(/出货财/g,'出貨財').replace(/./gu,c=>S2T[c]||c);
+const p2=x=>String(x).padStart(2,'0'),ymdS=n=>{const s=B.ymd(n);return s.y+p2(s.m)+p2(s.d)};
+const gcal=(i,L)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(L.map(e=>e.name).join('、'))+`&dates=${ymdS(i.n)}/${ymdS(i.n+1)}&details=`+encodeURIComponent('農曆'+i.lunar+'\n'+L.map(e=>e.tip).filter(Boolean).join('\n'));
+/* 行事曆檔：每個該提醒的早上 8 點放一筆「剩 N 天」，不靠各家行事曆對提前提醒的支援 */
+function ics(){
+  const te=new TextEncoder(),t=s=>s.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n');
+  const fold=l=>{let o='',w=0;for(const c of l){const b=te.encode(c).length;if(w+b>73){o+='\r\n ';w=1}o+=c;w+=b}return o};
+  const stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BaiBai//Calendar//ZH','CALSCALE:GREGORIAN','X-WR-CALNAME:拜拜倒數'];
+  for(let n=T;n<T+366;n++){const d=B.due(n,set,mine);if(!d.length||(n===T&&new Date().getHours()>=8))continue;
+    L.push('BEGIN:VEVENT',`UID:${ymdS(n)}@baibai-calendar`,'DTSTAMP:'+stamp,`DTSTART:${ymdS(n)}T080000`,`DTEND:${ymdS(n)}T081500`,
+      'SUMMARY:'+t(d.map(g=>(g.k?`剩${g.k}天：`:'今天：')+g.items.map(e=>e.name).join('、')).join('｜')),
+      'DESCRIPTION:'+t(B.message(n,set,mine).join('\n')+'\n'+[...new Set(d.flatMap(g=>g.items.map(e=>e.tip)).filter(Boolean))].join('\n')),
+      'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:拜拜提醒','TRIGGER:PT0M','END:VALARM','END:VEVENT')}
+  L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n';
+}
+$('ics').onclick=()=>{const u=URL.createObjectURL(new Blob([ics()],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='baibai.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('已下載行事曆提醒檔')};
+function det(){
+  const i=B.info(sel),k=sel-T,L=B.on(sel,set,mine,true);let yj='';
+  if(self.Solar)try{const l=self.Solar.fromYmd(i.y,i.m,i.d).getLunar();
+    yj=`<div class="yj"><b class="sf">宜</b><p>${tw(l.getDayYi().join('、'))}</p><b class="sf j">忌</b><p>${tw(l.getDayJi().join('、'))}</p></div><p class="emp">沖${tw(l.getDayChongShengXiao())}，煞${tw(l.getDaySha())}</p>`}catch(e){}
+  $('det').innerHTML=`<div class="t"><span class="num">${i.d}</span><div><h3>${i.y} 年 ${i.m} 月 ${wd(i)}</h3><p>農曆${i.lunar}${i.jq?'・'+i.jq:''}</p><p class="emp">${i.ygz}年（${i.animal}）${i.gz}日</p></div></div>
+<p style="font-weight:700;margin-top:12px;color:var(--red)">${k===0?'就是今天':k>0?`還剩 ${k.toLocaleString()} 天`:`已經過了 ${(-k).toLocaleString()} 天`}</p>${items(L,true)}${yj}<button class="btn" data-add="${sel}" style="margin-top:14px;width:100%">在這天新增提醒</button>${L.length?`<a class="gcal" target="_blank" rel="noopener" href="${esc(gcal(i,L))}">加到 Google 日曆</a>`:''}`;
+}
+function next(r){if(r.k==='once'){const n=B.dn(r.y,r.m,r.d);return n>=T?n:null}for(let n=T;n<T+800&&n<=B.MAX;n++)if(B.hit(r,B.info(n)))return n;return null}
+function my(){
+  $('mine').innerHTML=mine.length?mine.map(e=>({e,n:next(e.rule)})).sort((a,b)=>(a.n??1e9)-(b.n??1e9)).map(({e,n})=>`<div class="my"><div><b>${esc(e.name)}</b><p>${esc(B.ruleText(e.rule))}</p><p>${n===null?'已經過了':n===T?'就是今天':`剩 ${n-T} 天，國曆 ${B.ymd(n).y}/${B.ymd(n).m}/${B.ymd(n).d}`}</p></div><button class="gh" data-edit="${esc(e.id)}">修改</button><button class="gh" data-del="${esc(e.id)}">刪除</button></div>`).join('')
+  :'<p class="emp">還沒有自己加的提醒。祖先忌日、家人農曆生日、繳費、回診、保養，任何日子都可以加，一樣會倒數提醒。</p>';
+}
+const chips=(on,id)=>LEADS.map(k=>`<button type="button" id="${id}${k}" data-k="${k}" aria-pressed="${on.includes(k)}">${lt(k)}</button>`).join('');
+function conf(){
+  const c=B.conf(set);$('leads').innerHTML=chips(c.leads,'ld');
+  $('cats').innerHTML=B.CATS.map(([k,t])=>`<label class="sw" for="c-${k}"><span>${t}</span><input type="checkbox" id="c-${k}" data-c="${k}" ${c.cats[k]===false?'':'checked'}></label>`).join('');
+  const m=B.message(T,set,mine);$('msg').innerHTML=m.length?m.map(x=>`<p>${esc(x)}</p>`).join(''):'<p>今天沒有要提醒的。</p>';
+  $('offs').innerHTML=c.off.length?'<h3>已關掉的單項（點一下恢復）</h3><div class="chips">'+B.events.filter(e=>c.off.includes(e.id)).map(e=>`<button data-off="${e.id}">${e.name}</button>`).join('')+'</div>':'';
+}
+function draw(){sheet();list();cal();my();conf()}
+
+function toast(t,undo){clearTimeout(timer);const b=$('toast');b.textContent=t;if(undo){const u=document.createElement('button');u.textContent='復原';u.onclick=()=>{b.hidden=true;undo()};b.append(u)}else b.style.paddingRight='16px';b.hidden=false;timer=setTimeout(()=>b.hidden=true,6000)}
+const can=()=>{if(db&&ready)return true;toast(db===null&&ready!==false?'這個瀏覽器不能儲存，請關掉無痕模式再開。':'資料還在載入，請稍等一下再試。');return false};
+const err=()=>toast('沒有存成功，瀏覽器可能關閉了儲存功能。');
+let queue=Promise.resolve();
+const save=f=>queue=queue.then(f).then(()=>true,()=>{err();return false});
+function saveSet(p){if(!can()){conf();return}set={...set,...p};draw();const s=JSON.parse(JSON.stringify({leads:B.conf(set).leads,cats:B.conf(set).cats,off:B.conf(set).off}));save(()=>db.doc('settings/main').set(s))}
+const put=e=>{const{id,...d}=e;return save(()=>db.doc('events/'+id).set(JSON.parse(JSON.stringify(d))))};
+const del=id=>save(()=>db.doc('events/'+id).delete());
+
+/* 新增、修改 */
+const opt=(a,v)=>a.map(([x,t])=>`<option value="${x}" ${String(x)===String(v)?'selected':''}>${t}</option>`).join('');
+const R=(n,f)=>Array.from({length:n},(_,i)=>[i+1,f(i+1)]);
+function fields(){
+  const r=draft.rule,p=(x)=>String(x).padStart(2,'0'),S=(k,o,l)=>`<select data-f="${k}" id="f-${k}" aria-label="${l}">${opt(o,r[k])}</select>`,
+  iso=n=>{const s=B.ymd(n);return`${s.y}-${p(s.m)}-${p(s.d)}`};
+  $('fields').innerHTML={
+    ly:()=>S('m',R(12,m=>B.LM[m]),'農曆月')+S('d',R(30,B.LD),'農曆日'),lm:()=>S('d',R(30,B.LD),'農曆日'),
+    sy:()=>S('m',R(12,m=>m+' 月'),'月')+S('d',R(31,d=>d+' 日'),'日'),sm:()=>S('d',R(31,d=>d+' 日'),'日'),
+    once:()=>`<input type="date" id="f-date" aria-label="日期" min="1900-01-01" max="2100-12-31" value="${iso(B.dn(r.y,r.m,r.d))}">`,
+    wk:()=>S('w',[...B.W].map((w,i)=>[i,'週'+w]),'星期'),jq:()=>S('q',B.JQN.map(q=>[q,q]),'節氣'),
+    ev:()=>`<label>每隔幾天<input type="number" id="f-n" min="1" max="3650" inputmode="numeric" value="${r.n}"></label><label>從哪天開始<input type="date" id="f-from" min="1900-01-01" max="2100-12-31" value="${iso(r.from)}"></label>`
+  }[r.k]();preview();
+}
+function preview(){const n=next(draft.rule);$('f-pv').textContent=n===null?'這個日期已經過了，不會再提醒。':`下一次：${B.ymd(n).y} 年，${dt(B.info(n))}，${n===T?'就是今天':`剩 ${n-T} 天`}`}
+function mk(k,n){const i=B.info(n);return{ly:{k,m:i.lm,d:i.ld},lm:{k,d:i.ld},sy:{k,m:i.m,d:i.d},sm:{k,d:i.d},once:{k,y:i.y,m:i.m,d:i.d},wk:{k,w:i.w},ev:{k,n:30,from:n},jq:{k,q:i.jq||'清明'}}[k]}
+function openD(d){draft=d;$('dt').textContent=d.id?'修改提醒':'新增提醒';$('f-name').value=d.name;$('f-tip').value=d.tip;$('f-k').value=d.rule.k;fields();$('f-leads').innerHTML=chips(d.leads,'fl');if(!$('dlg').open)$('dlg').showModal()}
+const blank=n=>({id:'',name:'',tip:'',base:n,rule:mk('ly',n),leads:[...B.conf(set).leads]});
+$('f-k').onchange=e=>{draft.rule=mk(e.target.value,draft.base||T);fields()};
+$('fields').addEventListener('input',e=>{const t=e.target,r=draft.rule;
+  if(t.dataset.f)r[t.dataset.f]=t.dataset.f==='q'?t.value:+t.value;
+  else if(t.id==='f-n')r.n=Math.min(3650,Math.max(1,Math.round(+t.value)||1));
+  else if(t.value){const[y,m,d]=t.value.split('-').map(Number);if(y<1900||y>2100)return;if(t.id==='f-date')Object.assign(r,{y,m,d});else r.from=B.dn(y,m,d)}
+  preview()});
+$('f-leads').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,L=draft.leads;draft.leads=L.includes(k)?L.filter(x=>x!==k):[...L,k];b.setAttribute('aria-pressed',draft.leads.includes(k))};
+$('f-name').oninput=e=>draft.name=e.target.value;$('f-tip').oninput=e=>draft.tip=e.target.value;
+$('f-x').onclick=()=>$('dlg').close();$('dlg').onclose=()=>draft=null;
+$('form').onsubmit=async e=>{e.preventDefault();const name=draft.name.trim();if(!name){$('f-name').focus();return}
+  if(!draft.leads.length){$('f-pv').textContent='請至少選一個提醒時間。';$('f-pv').scrollIntoView({block:'center'});return}
+  if(!can()){$('f-pv').textContent=$('toast').textContent;return}
+  const o={id:draft.id||'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,tip:draft.tip.trim(),rule:draft.rule,leads:draft.leads};
+  $('f-ok').disabled=true;const ok=await put(o);$('f-ok').disabled=false;
+  if(!ok){$('f-pv').textContent='沒有存成功，瀏覽器可能關閉了儲存功能。';return}
+  mine=mine.filter(x=>x.id!==o.id).concat(o);$('dlg').close();draw();toast('已儲存「'+name+'」')};
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('add'in d)openD(blank(+d.add||T));
+  else if(d.edit){const x=mine.find(v=>v.id===d.edit);if(x)openD({tip:'',base:T,...JSON.parse(JSON.stringify(x)),leads:[...(x.leads||B.conf(set).leads)]})}
+  else if(d.del){const x=mine.find(v=>v.id===d.del);if(!x||!can())return;mine=mine.filter(v=>v!==x);draw();del(x.id).then(ok=>{if(ok)toast('已刪除「'+x.name+'」',()=>put(x).then(ok=>{if(ok&&!mine.some(v=>v.id===x.id)){mine=mine.concat(x);draw()}}));else{mine=mine.concat(x);draw()}})}
+  else if(d.off){const o=B.conf(set).off;saveSet({off:o.includes(d.off)?o.filter(x=>x!==d.off):[...o,d.off]})}
+  else if(d.n){sel=+d.n;cal()}});
+$('leads').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,L=B.conf(set).leads;saveSet({leads:L.includes(k)?L.filter(x=>x!==k):[...L,k]})};
+$('cats').onchange=e=>saveSet({cats:{...B.conf(set).cats,[e.target.dataset.c]:e.target.checked}});
+$('q').oninput=list;$('more').onclick=()=>{span+=30;list()};
+$('sy').innerHTML=opt(Array.from({length:201},(_,i)=>[1900+i,1900+i+' 年']));$('sm').innerHTML=opt(R(12,m=>m+' 月'));
+const go=(y,m)=>{if(m<1){y--;m=12}if(m>12){y++;m=1}if(y<1900||y>2100)return;ym=[y,m];const t=B.ymd(T);sel=t.y===y&&t.m===m?T:B.dn(y,m,1);cal()};
+$('pv').onclick=()=>go(ym[0],ym[1]-1);$('nx').onclick=()=>go(ym[0],ym[1]+1);$('sy').onchange=$('sm').onchange=()=>go(+$('sy').value,+$('sm').value);$('td').onclick=()=>{const t=B.ymd(T);go(t.y,t.m)};
+const tick=()=>{const t=B.today();if(t!==T){if(sel===T){sel=t;ym=[B.ymd(t).y,B.ymd(t).m]}T=t;draw()}};
+document.addEventListener('visibilitychange',tick);setInterval(tick,60000);
+
+const hot=self.claude?.hot;
+const boot=s=>{if(s&&s.ym){ym=s.ym;sel=s.sel;span=s.span||45}draw();if(s&&s.draft)openD(s.draft)};
+hot?.snapshot?.(()=>({ym,sel,span,draft}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+const good=e=>e&&typeof e.name==='string'&&e.rule&&typeof e.rule.k==='string';
+(async()=>{
+  try{db=await self.claude?.use?.('db')||null}catch(e){db=null}
+  if(!db){ready=null;return}
+  let a=false,b=false;const done=()=>{if(a&&b)ready=true;draw()},bad=()=>toast('讀不到你存的提醒，請重新整理。');
+  db.doc('settings/main').onSnapshot(s=>{if(s.exists)set=s.data();if(!s.metadata?.fromCache||s.exists)a=true;done()},bad);
+  db.collection('events').onSnapshot(s=>{mine=s.docs.map(d=>({...d.data(),id:d.id})).filter(good);b=true;done()},bad);
+})();
+self.redet=det;
+}
+</script>
+<script src="lunar.js" async onload="redet()"></script>
+</body></html>
