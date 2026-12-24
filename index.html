@@ -100,7 +100,7 @@ p.now{text-align:center;text-wrap:balance;margin-top:16px;font-weight:500}
 .grid em{display:flex;gap:3px;height:6px;margin-top:4px}.grid em u{width:6px;height:6px;border-radius:50%;background:var(--c)}.grid .now em u{background:#fff}
 #det{padding:18px}#det .t{display:flex;gap:14px;align-items:center}#det .t .num{font-size:64px;line-height:1;color:var(--red)}
 #det h3{margin:0;font-size:20px}#det .yj{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px 12px;margin:14px 0;font-size:15px}
-.gcal{display:grid;place-items:center;min-height:44px;margin-top:10px;border:1.5px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:700}.yj b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#0b6b46}.yj b.j{background:var(--fill)}
+.sub{display:grid;place-items:center;min-height:48px;margin-top:16px;text-decoration:none}.pad details{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}.pad details+details{margin-top:4px}.pad summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.pad summary::before{content:"＋";margin-right:8px;color:var(--red)}.pad details[open] summary::before{content:"－"}.pad ol{margin:0 0 8px;padding-left:24px}.pad details{font-size:15px}.gcal{display:grid;place-items:center;min-height:44px;margin-top:10px;border:1.5px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:700}.yj b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#0b6b46}.yj b.j{background:var(--fill)}
 </style>
 <section class="sec w"><div class="hd"><h2>萬年曆</h2><div class="nav"><button id="pv" aria-label="上個月">‹</button><select id="sy" aria-label="年"></select><select id="sm" aria-label="月"></select><button id="nx" aria-label="下個月">›</button><button id="td" style="padding:0 12px">今天</button></div></div>
 <div class="cal"><div class="paper grid" id="grid"></div><div class="paper" id="det"></div></div></section>
@@ -130,10 +130,15 @@ dialog input,dialog select{width:100%;border:1.5px solid var(--line);border-radi
 <section class="sec w two">
 <div><div class="hd"><h2>我的提醒</h2><button class="btn" data-add id="add2">新增提醒</button></div><div class="paper pad" id="mine"></div></div>
 <div><div class="hd"><h2>提醒設定</h2></div><div class="paper pad">
-<h3>把倒數提醒加到手機</h3><p>會把接下來一年的「剩 3 天、剩 1 天」做成行事曆檔，加進去後，每天早上 8 點由手機行事曆提醒。</p>
-<button class="btn" id="ics" style="width:100%;margin-top:10px">下載行事曆提醒檔</button>
-<p class="emp" style="font-size:15px;margin-top:8px">iPhone 下載後點開，按「加入全部」。安卓手機如果打不開這個檔，用電腦到 Google 日曆的「設定、匯入」加入，或在月曆點日期，按「加到 Google 日曆」一個一個加。改了下面的設定或自己的提醒，要重新下載。</p>
-<h3>提前幾天提醒我</h3><div class="chips" id="leads"></div>
+<h3>訂閱拜拜提醒</h3><p>早上 8 點由手機行事曆提醒。會放在獨立的行事曆，不想要了，刪掉它就全部消失。</p>
+<p style="margin:14px 0 6px;font-weight:700">提前幾天</p><div class="chips" id="s-leads"></div>
+<p style="margin:14px 0 6px;font-weight:700">提醒哪些</p><div class="chips" id="s-scope"></div>
+<a class="btn sub" id="s-go">訂閱到 iPhone 行事曆</a><a class="gcal" id="s-gg" target="_blank" rel="noopener">訂閱到 Google 日曆（安卓）</a>
+<details><summary>訂閱說明</summary><p>iPhone 跳出視窗後按「訂閱」，如果看到「移除提示」，要保持關閉才會響。安卓建議用電腦打開這個網頁訂閱，再到 Google 日曆裡這個日曆的設定，把活動通知設成「0 分鐘前」。訂閱內容到 2031 年底，不包含你自己加的忌日、生日。</p></details>
+<details><summary>取消訂閱</summary><p>iPhone：打開「行事曆」，點下面的「行事曆」，找到「拜拜倒數」，點右邊的 ⓘ，按「取消訂閱」或「刪除行事曆」。Google：在「拜拜倒數」的設定裡按「取消訂閱」。想改天數，先取消再重新訂閱。</p></details>
+<details><summary>一次刪掉以前下載加入的提醒（iPhone）</summary><ol><li>打開 iPhone 內建的「捷徑」App，按「＋」。</li><li>搜尋並加入「尋找行事曆行程」。它預設只找 7 天內，把那一行改成「開始日期」「在接下來」「2」「年」。</li><li>加入過濾條件：「標題」「包含」「天：」，冒號要用全形。</li><li>再加一個：「備註」「包含」「農曆」，並選「符合全部」。</li><li>先按執行，看列出來的都是拜拜提醒。</li><li>確認沒錯，再加入「移除行程」，再執行一次並同意刪除。刪掉救不回來。</li></ol><p>不同 iOS 版本的字可能稍有不同。要先刪舊的，再訂閱新的。</p></details>
+<details><summary>包含我自己加的日子：下載行事曆檔</summary><p>自己加的忌日、生日只能用下載的。會照下面的設定做成一年份，加入時請新增一個「拜拜」行事曆來放，之後才好刪。已經訂閱的話，下面的類別只留「自己加的提醒」，才不會重複。</p><button class="btn" id="ics" style="width:100%;margin-top:10px">下載行事曆提醒檔</button></details>
+<h3>下載檔和這個頁面的設定：提前幾天</h3><div class="chips" id="leads"></div>
 <h3>哪些要提醒</h3><div id="cats"></div>
 <h3>今天的提醒內容</h3><div class="msg" id="msg"></div>
 <div id="offs"></div></div></div>
@@ -220,6 +225,13 @@ function ics(){
       'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:拜拜提醒','TRIGGER:PT0M','END:VALARM','END:VEVENT')}
   L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n';
 }
+let sl=[1],sc='bai';
+const sub=()=>{$('s-leads').innerHTML=[0,1,3].map(k=>`<button type="button" id="sl${k}" data-k="${k}" aria-pressed="${sl.includes(k)}">${lt(k)}</button>`).join('');
+  $('s-scope').innerHTML=[['bai','只要拜拜的日子'],['all','加上國曆節日、節氣']].map(([k,t])=>`<button type="button" id="ss${k}" data-k="${k}" aria-pressed="${sc===k}">${t}</button>`).join('');
+  const u='kobeyaiba-create.github.io/baibai-calendar/sub/'+sc+'-'+[3,1,0].filter(k=>sl.includes(k)).join('')+'.ics';
+  $('s-go').href='webcal://'+u;$('s-gg').href='https://calendar.google.com/calendar/r?cid='+encodeURIComponent('webcal://'+u)};
+$('s-leads').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,n=sl.includes(k)?sl.filter(x=>x!==k):[...sl,k];if(!n.length){toast('至少要選一個');return}sl=n;sub()};
+$('s-scope').onclick=e=>{const b=e.target.closest('button');if(b){sc=b.dataset.k;sub()}};sub();
 $('ics').onclick=()=>{const u=URL.createObjectURL(new Blob([ics()],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='baibai.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('已下載行事曆提醒檔')};
 function det(){
   const i=B.info(sel),k=sel-T,L=B.on(sel,set,mine,true);let yj='';
